@@ -1,0 +1,57 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="detail-container">
+    <a href="{% url 'item_list' %}" class="back-link">&larr; Back to items</a>
+    
+    <div class="detail-card mt-2">
+        <div class="detail-header flex-between">
+            <h2>{{ item.title }}</h2>
+            <div class="card-badges">
+                <span class="badge badge-{{ item.item_type|lower }} badge-large">{{ item.item_type }}</span>
+                <span class="badge badge-{{ item.status|lower }} badge-large">{{ item.status }}</span>
+            </div>
+        </div>
+        
+        <div class="detail-body mt-4">
+            {% if item.image_url %}
+            <div class="detail-image-wrapper mb-4">
+                <img src="{{ item.image_url }}" alt="{{ item.title }}" class="detail-image">
+            </div>
+            {% endif %}
+            
+            <div class="detail-info-grid">
+                <div class="info-item">
+                    <strong>Category:</strong>
+                    <span>{{ item.category }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Location:</strong>
+                    <span>{{ item.location }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Date Reported:</strong>
+                    <span>{{ item.date_reported }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Contact Name:</strong>
+                    <span>{{ item.contact_name }}</span>
+                </div>
+            </div>
+            
+            <div class="info-description mt-4">
+                <h3>Description</h3>
+                <p>{{ item.description }}</p>
+            </div>
+        </div>
+        
+        <div class="detail-actions mt-4">
+            {% if item.status == 'Pending' %}
+                <a href="{% url 'claim_item' item.id %}" class="btn btn-primary btn-large">Claim This Item</a>
+            {% else %}
+                <button class="btn btn-outline btn-large" disabled>This item is currently {{ item.status }}</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

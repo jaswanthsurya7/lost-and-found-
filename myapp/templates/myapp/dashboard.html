@@ -1,0 +1,51 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Dashboard Overview</h2>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card lost">
+        <h3>Total Lost</h3>
+        <span class="stat-value">{{ total_lost }}</span>
+    </div>
+    <div class="stat-card found">
+        <h3>Total Found</h3>
+        <span class="stat-value">{{ total_found }}</span>
+    </div>
+    <div class="stat-card claimed">
+        <h3>Total Claimed</h3>
+        <span class="stat-value">{{ total_claimed }}</span>
+    </div>
+    <div class="stat-card unresolved">
+        <h3>Unresolved</h3>
+        <span class="stat-value">{{ unresolved }}</span>
+    </div>
+</div>
+
+<div class="recent-items-section mt-4">
+    <h3>Recently Reported</h3>
+    {% if recent_items %}
+    <div class="item-grid">
+        {% for item in recent_items %}
+        <div class="item-card">
+            <div class="card-badges">
+                <span class="badge badge-{{ item.item_type|lower }}">{{ item.item_type }}</span>
+                <span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+            <h4>{{ item.title }}</h4>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p class="text-muted">{{ item.date_reported }}</p>
+            <a href="{% url 'item_detail' item.id %}" class="btn btn-outline btn-block mt-2">View Details</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No items have been reported recently.</p>
+        <a href="{% url 'report_found' %}" class="btn btn-primary">Report a Found Item</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

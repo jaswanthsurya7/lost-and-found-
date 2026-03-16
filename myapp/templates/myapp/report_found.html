@@ -1,0 +1,16 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Report a Found Item</h2>
+    <p class="text-muted mb-4">Did you find something? Help us reunite it with its owner.</p>
+    
+    <form method="POST" class="custom-form">
+        {% csrf_token %}
+        <div class="form-group-wrapper">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Found Report</button>
+    </form>
+</div>
+{% endblock %}

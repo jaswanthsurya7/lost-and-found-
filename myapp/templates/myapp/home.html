@@ -1,0 +1,25 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Lost & Found Hub</h1>
+    <p>Your campus companion to find what you've lost, or return what you've found.</p>
+    <div class="hero-buttons">
+        <a href="{% url 'report_lost' %}" class="btn btn-outline btn-large">I Lost Something</a>
+        <a href="{% url 'report_found' %}" class="btn btn-primary btn-large">I Found Something</a>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <h3>🔍 Browse Reports</h3>
+        <p>Look through our database to see if your lost item has been found by someone else.</p>
+        <a href="{% url 'item_list' %}" class="btn btn-text">Browse &rarr;</a>
+    </div>
+    <div class="feature-card">
+        <h3>📊 Check Stats</h3>
+        <p>View the dashboard to see statistics on our community's resolved items.</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-text">Dashboard &rarr;</a>
+    </div>
+</div>
+{% endblock %}

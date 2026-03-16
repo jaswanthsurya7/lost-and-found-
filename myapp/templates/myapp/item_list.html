@@ -1,0 +1,65 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="page-header flex-between mb-4">
+    <h2>Browse Items</h2>
+</div>
+
+<div class="search-filter-card mb-4">
+    <form method="GET" class="filter-form">
+        <div class="filter-group">
+            <input type="text" name="q" placeholder="Search by name, location..." value="{{ query|default:'' }}" class="form-input search-input">
+        </div>
+        <div class="filter-group">
+            <select name="type" class="form-input">
+                <option value="">All Types</option>
+                <option value="Lost" {% if item_type == 'Lost' %}selected{% endif %}>Lost</option>
+                <option value="Found" {% if item_type == 'Found' %}selected{% endif %}>Found</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <select name="status" class="form-input">
+                <option value="">All Statuses</option>
+                <option value="Pending" {% if status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Claimed" {% if status == 'Claimed' %}selected{% endif %}>Claimed</option>
+                <option value="Resolved" {% if status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="{% url 'item_list' %}" class="btn btn-outline">Clear</a>
+    </form>
+</div>
+
+{% if items %}
+<div class="item-grid">
+    {% for item in items %}
+    <div class="item-card">
+        {% if item.image_url %}
+        <div class="item-image" style="background-image: url('{{ item.image_url }}')"></div>
+        {% endif %}
+        <div class="item-card-content">
+            <div class="card-badges">
+                <span class="badge badge-{{ item.item_type|lower }}">{{ item.item_type }}</span>
+                <span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+            <h4>{{ item.title }}</h4>
+            <div class="item-details-mini">
+                <p>📍 {{ item.location }}</p>
+                <p>🏷️ {{ item.category }}</p>
+                <p>⏱️ {{ item.date_reported|timesince }} ago</p>
+            </div>
+            <a href="{% url 'item_detail' item.id %}" class="btn btn-outline btn-block mt-2">View</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No items found matching your criteria.</p>
+    <div class="mt-2">
+        <a href="{% url 'report_lost' %}" class="btn btn-outline">Report Lost</a>
+        <a href="{% url 'report_found' %}" class="btn btn-primary">Report Found</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

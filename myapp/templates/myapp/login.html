@@ -1,0 +1,31 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="form-container" style="max-width: 400px; margin: 2rem auto;">
+    <h2 class="text-center">Welcome Back!</h2>
+    <p class="text-muted text-center mb-4">Login to your Lost & Found account</p>
+    
+    <form method="POST" class="custom-form">
+        {% csrf_token %}
+        <div class="form-group-wrapper">
+            {% for field in form %}
+                <div class="form-group mb-2">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="helptext">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <small class="alert-danger" style="display:block; padding: 0.2rem; margin-top: 0.2rem;">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block mt-4">Login</button>
+    </form>
+    
+    <div class="text-center mt-4">
+        <p>Don't have an account? <a href="{% url 'register' %}" style="color: var(--primary);">Register here</a></p>
+    </div>
+</div>
+{% endblock %}
